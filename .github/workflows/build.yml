@@ -20,4 +20,4 @@ jobs:
 
       - run: dotnet restore Todo.Wpf/Todo.Wpf.csproj
 
-      - run: dotnet build Todo.Wpf/Todo.Wpf.csproj --configuration Release
+      - run: dotnet build Todo.Wpf/Todo.Wpf.csproj --configuration Release --no-restore
