@@ -21,3 +21,12 @@ jobs:
       - run: dotnet restore Todo.Wpf/Todo.Wpf.csproj
 
       - run: dotnet build Todo.Wpf/Todo.Wpf.csproj --configuration Release --no-restore
+  
+      - name: Publish app
+        run: dotnet publish Todo.Wpf/Todo.Wpf.csproj --configuration Release --runtime win-x64 --self-contained false --output "${{ runner.temp }}\Todo.Publish"
+
+      - name: Upload artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: Todo-Wpf
+          path: ${{ runner.temp }}\Todo.Publish
